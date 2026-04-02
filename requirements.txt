@@ -1,0 +1,2 @@
+httpx
+# wechatbot-sdk # pip版本过旧，挺多功能没有，用git版本本地安装

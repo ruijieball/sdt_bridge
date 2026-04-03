@@ -49,7 +49,7 @@ pip install -e .
 | `SEARCH_DISTANCE` | 搜索过滤相似度过低的素材，只返回图片的相似度在 (1-SEARCH_DISTANCE) * 100% 以上的素材， | 0.6 |
 | `HELLO_MESSAGE` | 机器人帮助信息 | 见源码 |
 
-### 运行(非windows)
+### 运行
 
 ```bash
 # 前台运行（首次运行推荐，用于扫码登录）
@@ -95,6 +95,10 @@ sdt_bridge/
 
 - [sdt_assistant](https://github.com/ruijieball/sdt_assistant) - 沙雕图小助理
 - [wechatbot](https://github.com/corespeed-io/wechatbot) - 微信 iLink Bot SDK for OpenClaw/AI Agent
+
+## 截图
+
+![screenshot01](screenshot/screenshot01.jpg)
 
 ## 📄 许可证
 

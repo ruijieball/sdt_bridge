@@ -96,6 +96,10 @@ sdt_bridge/
 - [sdt_assistant](https://github.com/ruijieball/sdt_assistant) - Meme Assistant
 - [wechatbot](https://github.com/corespeed-io/wechatbot) - WeChat iLink Bot SDK for OpenClaw/AI Agent
 
+## Screenshot
+
+![screenshot01](screenshot/screenshot01.jpg)
+
 ## 📄 License
 
 MIT License

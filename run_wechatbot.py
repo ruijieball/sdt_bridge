@@ -13,6 +13,7 @@ DATA_PATH = os.path.join(BASE_DIR, "data")
 SDT_ASSISTANT_URL = "http://127.0.0.1:8283/"
 SDT_ASSISTANT_ADD_URL = SDT_ASSISTANT_URL + "add"
 SDT_ASSISTANT_SEARCH_URL = SDT_ASSISTANT_URL + "search"
+SDT_ASSISTANT_UPDATE_METADATA_URL = SDT_ASSISTANT_URL + "update-metadata"
 # 搜索过滤相似度过低的素材，只返回图片的相似度在 (1-SEARCH_DISTANCE) * 100% 以上的素材，
 # 若设定为0.6，则返回相似度在40%以上的素材，含40%相似度
 SEARCH_DISTANCE = 0.6
@@ -106,14 +107,23 @@ def run_wechatbot(cred_file: str):
             files.append(("user_files", (file_names[i], file_bytes[i], formats[i])))
 
         try:
-            async with httpx.AsyncClient() as client:
-                response_add = await client.post(SDT_ASSISTANT_ADD_URL, files = files, timeout = 310)
+            async with httpx.AsyncClient() as client1:
+                response_add = await client1.post(SDT_ASSISTANT_ADD_URL, files = files, timeout = 310)
 
             logger.info(f"sdt_add返回状态码: {response_add.status_code}")
             logger.debug(f"sdt_add返回内容: {response_add.text}")
 
             if response_add.status_code == 200:
+                # 为刚添加的素材补充添加source数据
+                source = os.path.basename(cred_file).split(".json")[0]
+                response_add_json = json.loads(response_add.text)
+                if response_add_json.get("add_id", "") != "":
+                    payload = {"id": response_add_json["add_id"], "metadata_name": "source", "metadata_value": source}
+                    logger.debug(f"update-metadata请求payload: {payload}")
+                    async with httpx.AsyncClient() as client2:
+                        await client2.post(SDT_ASSISTANT_UPDATE_METADATA_URL, json = payload)
                 err_code = 0
+                
             else:
                 err_code = -1
 
@@ -176,7 +186,7 @@ def _ensure_logging_configured(log_file) -> None:
         file_handler = logging.FileHandler(log_file, encoding='utf-8')
         file_handler.setFormatter(formatter)
         
-        root_logger.setLevel(logging.INFO)
+        root_logger.setLevel(logging.DEBUG)
         root_logger.addHandler(stream_handler)
         root_logger.addHandler(file_handler)
 

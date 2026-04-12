@@ -29,13 +29,7 @@ WeChat ClawBot Message → sdt_bridge → sdt_assistant API → Return Results
 ### Install Dependencies
 
 ```bash
-# Install httpx
-pip install httpx
-
-# Install wechatbot-sdk (pip version is outdated, recommend installing from source)
-git clone https://github.com/ruijieball/wechatbot-sdk.git
-cd wechatbot-sdk/python
-pip install -e .
+pip install httpx wechatbot-sdk
 ```
 
 ### Configuration

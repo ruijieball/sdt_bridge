@@ -29,13 +29,7 @@
 ### 安装依赖
 
 ```bash
-# 安装 httpx
-pip install httpx
-
-# 安装 wechatbot-sdk（pip版本较旧，建议从源码安装最新版）
-git clone https://github.com/ruijieball/wechatbot-sdk.git
-cd wechatbot-sdk/python
-pip install -e .
+pip install httpx wechatbot-sdk
 ```
 
 ### 配置

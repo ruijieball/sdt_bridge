@@ -1,2 +1,4 @@
 httpx
 wechatbot-sdk
+# beautifulsoup4
+# lxml

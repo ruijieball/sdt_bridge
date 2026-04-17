@@ -119,7 +119,6 @@ def run_wechatbot(cred_file: str):
                 response_add_json = json.loads(response_add.text)
                 if response_add_json.get("add_id", "") != "":
                     payload = {"id": response_add_json["add_id"], "metadata_name": "source", "metadata_value": source}
-                    logger.debug(f"update-metadata请求payload: {payload}")
                     async with httpx.AsyncClient() as client2:
                         await client2.post(SDT_ASSISTANT_UPDATE_METADATA_URL, json = payload)
                 err_code = 0
@@ -186,7 +185,7 @@ def _ensure_logging_configured(log_file) -> None:
         file_handler = logging.FileHandler(log_file, encoding='utf-8')
         file_handler.setFormatter(formatter)
         
-        root_logger.setLevel(logging.DEBUG)
+        root_logger.setLevel(logging.INFO)
         root_logger.addHandler(stream_handler)
         root_logger.addHandler(file_handler)
 

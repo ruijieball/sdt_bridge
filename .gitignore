@@ -219,3 +219,4 @@ __marimo__/
 test/
 data/
 test.txt
+downloader.py
